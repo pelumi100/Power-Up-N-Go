@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Power Up N Go — Energy Drink</title>
+
+  <!-- fonts: Bebas Neue for display headings, Poppins for section headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- intro / splash - fills screen, zooms logo, reveals content -->
+  <div id="intro" class="intro" role="dialog" aria-hidden="false" aria-label="Intro animation" data-state="ready">
+    <div class="intro-inner">
+      <!-- use exported logo here (assets/logo.png) - shown during intro only -->
+      <div class="logo-spot" aria-hidden="true">
+        <img src="assets/logo.png" alt="PowerUp N Go logo" class="logo-spot-img" />
+      </div>
+      <div class="intro-tag">Power Up N Go</div>
+    </div>
+  </div>
+
+  <header class="site-header" aria-hidden="true">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-text">PowerUp N Go</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+
+      <nav id="main-nav" class="site-nav" aria-label="Primary navigation">
+        <div class="nav-item">
+          <a href="index.html">Home</a>
+        </div>
+
+        <div class="nav-item has-submenu">
+          <button class="submenu-toggle" aria-expanded="false" aria-controls="products-sub">
+            Products <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="products-sub" class="submenu" hidden>
+            <a href="#products">All Drinks</a>
+            <a href="#original">Cut</a>
+            <a href="#zero">Zero Sugar</a>
+            <a href="#extreme">Power-Up</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-submenu">
+          <button class="submenu-toggle" aria-expanded="false" aria-controls="about-sub">
+            About <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="about-sub" class="submenu" hidden>
+            <a href="#about">Our Story</a>
+            <a href="#careers">Jobs with Us</a>
+          </div>
+        </div>
+
+        <div class="nav-item has-submenu">
+          <button class="submenu-toggle" aria-expanded="false" aria-controls="contact-sub">
+            Contact <span class="chev" aria-hidden="true">▾</span>
+          </button>
+          <div id="contact-sub" class="submenu" hidden>
+            <a href="#contact">Get in touch</a>
+            <a href="#support">Our Mission</a>
+            <a href="#faq">Location</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main aria-hidden="true">
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1>Fuel your day. Power Up N Go.</h1>
+        <p class="tagline">Bold flavor. Clean energy. Zero compromise.</p>
+        <a class="cta" href="#products">Shop Now</a>
+      </div>
+    </section>
+
+    <section id="products" class="container products">
+      <h2>Our Drinks</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Cut</h3>
+          <svg class="product-illustration" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Cut can illustration" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="12" width="64" height="96" rx="12" fill="#0a0a0a"/>
+            <rect x="36" y="28" width="48" height="20" rx="6" fill="#ffd400" />
+            <rect x="36" y="54" width="48" height="8" rx="4" fill="#ffffff" opacity="0.08" />
+          </svg>
+          <p>Same bold taste, without the jitters of our other signature drinks. Containing around 60 mg of caffeine, similar to that of a normal coffee.</p>
+          <a class="btn" href="#">Buy</a>
+        </article>
+        <article class="card">
+          <h3>Zero Sugar</h3>
+          <svg class="product-illustration" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Zero Sugar can illustration" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="12" width="64" height="96" rx="12" fill="#0a0a0a"/>
+            <rect x="36" y="28" width="48" height="20" rx="6" fill="#ffffff" />
+            <rect x="36" y="54" width="48" height="8" rx="4" fill="#ffd400" opacity="0.95" />
+          </svg>
+          <p>High intensity energy without the bloating and sluggish feeling of a sugary drink</p>
+          <a class="btn" href="#">Buy</a>
+        </article>
+        <article class="card">
+          <h3>Power-Up</h3>
+          <svg class="product-illustration" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Power-Up can illustration" xmlns="http://www.w3.org/2000/svg">
+            <rect x="28" y="12" width="64" height="96" rx="12" fill="#ffd400"/>
+            <rect x="36" y="28" width="48" height="20" rx="6" fill="#0a0a0a" />
+            <rect x="36" y="54" width="48" height="8" rx="4" fill="#ffffff" opacity="0.12" />
+          </svg>
+          <p>This is a drink for those who've lost the kick energy drinks used to give, with up to mg of caffeine per can.</p>
+          <a class="btn" href="#">Buy</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>About</h2>
+      <p>Committed to high-quality ingredients and sustainable practices. Built for those who move fast.</p>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h2>Contact</h2>
+      <p>Email: hello@powerupngo.example</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-hidden="true">
+    <div class="container footer-inner">
+      <small>&copy; 2025 Power Up N Go</small>
+      <nav class="footer-nav">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module">
+    // intro animation + existing submenu behavior
+    (function () {
+      const intro = document.getElementById('intro');
+      const body = document.body;
+      const header = document.querySelector('.site-header');
+      const main = document.querySelector('main');
+      const footer = document.querySelector('.site-footer');
+
+      // Prefers-reduced-motion: skip animation
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function revealContent() {
+        intro?.setAttribute('aria-hidden', 'true');
+        intro?.classList.add('intro-hidden');
+        header?.setAttribute('aria-hidden', 'false');
+        main?.setAttribute('aria-hidden', 'false');
+        footer?.setAttribute('aria-hidden', 'false');
+        // remove overlay from DOM after hidden to free up
+        setTimeout(() => intro?.remove(), 400);
+      }
+
+      if (!intro || prefersReduced) {
+        revealContent();
+      } else {
+        // start animations shortly after load for smoother paint
+        window.addEventListener('load', () => {
+          // ensure focusable items do not get focused while intro plays
+          document.querySelectorAll('a,button').forEach(el => el.setAttribute('tabindex', '-1'));
+
+          intro.classList.add('intro-play');
+          // total duration must match CSS animation length (approx 1600ms)
+          const totalMs = 1600;
+          setTimeout(() => {
+            // restore tabbable and reveal
+            document.querySelectorAll('a,button').forEach(el => el.removeAttribute('tabindex'));
+            revealContent();
+          }, totalMs);
+        });
+      }
+
+      // ---------- existing submenu JS (kept minimal) ----------
+      const nav = document.getElementById('main-nav');
+      const toggleBtn = document.querySelector('.nav-toggle');
+
+      function closeAllSubmenus() {
+        document.querySelectorAll('.submenu-toggle[aria-expanded="true"]').forEach(btn => {
+          btn.setAttribute('aria-expanded', 'false');
+          const panel = document.getElementById(btn.getAttribute('aria-controls'));
+          if (panel) {
+            panel.classList.remove('open');
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      function openSubmenu(btn) {
+        const panel = document.getElementById(btn.getAttribute('aria-controls'));
+        if (!panel) return;
+        btn.setAttribute('aria-expanded', 'true');
+        panel.classList.add('open');
+        panel.removeAttribute('hidden');
+        const firstLink = panel.querySelector('a');
+        firstLink?.focus();
+      }
+
+      document.querySelectorAll('.submenu-toggle').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          closeAllSubmenus();
+          if (!expanded) openSubmenu(btn);
+          e.stopPropagation();
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowDown') { e.preventDefault(); openSubmenu(btn); }
+        });
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('open');
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!nav.contains(e.target)) closeAllSubmenus();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if e.key === 'Escape') {
+          closeAllSubmenus();
+          if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+          nav.classList.remove('open');
+        }
+      });
+
+      nav.addEventListener('focusout', (e) => {
+        const next = e.relatedTarget;
+        if (!nav.contains(next)) closeAllSubmenus();
+      });
+    })();
+  </script>
+</body>
+</html>
