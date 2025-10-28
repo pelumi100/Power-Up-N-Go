@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Careers — Power Up N Go⚡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --accent:#ffd400;
+      --muted:#6b6b6b;
+      --text:#0b0b0b;
+      --card:#ffffff;
+      --glass:rgba(0,0,0,0.04);
+    }
+
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:1000px;margin:28px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .logo{font-family:'Bebas Neue';font-size:24px;color:var(--accent);text-decoration:none}
+    .back{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)}
+
+    h1{font-family:'Bebas Neue';font-size:48px;margin-bottom:16px}
+    h2{font-size:22px;color:var(--accent);margin-bottom:12px}
+    p{line-height:1.6;margin-bottom:18px;color:var(--text)}
+
+    .job-list{display:grid;gap:20px;margin-top:24px}
+    .job-card{background:var(--card);border-radius:16px;padding:20px;box-shadow:0 14px 36px rgba(10,10,10,0.04);transition:transform 0.2s, box-shadow 0.2s}
+    .job-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(10,10,10,0.08)}
+    .job-title{font-weight:700;font-size:20px;margin-bottom:6px}
+    .job-location{color:var(--muted);margin-bottom:10px}
+    .apply-btn{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:12px;background:linear-gradient(180deg,var(--accent),#e6b400);color:#0b0b0b;font-weight:700;text-decoration:none;box-shadow:0 6px 18px rgba(255,180,0,0.12)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="index.html">Power Up N Go⚡</a>
+      <a class="back" href="index.html">← Back to Home</a>
+    </header>
+
+    <main role="main" aria-label="Careers at Power Up">
+      <h1>Join Our Team</h1>
+      <p>Power Up N Go is always looking for creative, energetic, and caffeine-fueled individuals to help us shake up the energy drink game. Check out our open positions across Canada and apply today!</p>
+
+      <div class="job-list">
+        <div class="job-card">
+          <div class="job-title">Energy Drink Flavor Developer</div>
+          <div class="job-location">Toronto, ON</div>
+          <p>Experiment with bold new flavors, craft taste profiles, and make sure every can packs the perfect punch.</p>
+          <a class="apply-btn" href="#">Apply Now</a>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Marketing & Social Media Coordinator</div>
+          <div class="job-location">Vancouver, BC</div>
+          <p>Create campaigns, manage our social presence, and help Power Up go viral with new content.</p>
+          <a class="apply-btn" href="#">Apply Now</a>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Distribution & Logistics Manager</div>
+          <div class="job-location">Montreal, QC</div>
+          <p>Ensure our cans make it from the factory to stores across Canada efficiently and on time.</p>
+          <a class="apply-btn" href="#">Apply Now</a>
+        </div>
+
+        <div class="job-card">
+          <div class="job-title">Customer Experience Specialist</div>
+          <div class="job-location">Calgary, AB</div>
+          <p>Engage with our fans, handle inquiries, and make every interaction as refreshing as our drinks.</p>
+          <a class="apply-btn" href="#">Apply Now</a>
+        </div>
+      </div>
+    </main>
+
+    <footer>© 2025 Power Up N Go</footer>
+  </div>
+</body>
+</html>

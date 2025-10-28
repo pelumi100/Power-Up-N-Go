@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Power Up N Go — Energy Drink</title>
+  <title>Power Up N Go⚡ — Energy Drink</title>
 
   <!-- fonts: Bebas Neue for display headings, Poppins for section headings -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,23 +11,285 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css" />
+
+  <style>
+    /* high-contrast text tokens */
+    :root {
+      --text: #000000;   /* primary body text — pure black for max readability */
+      --muted: #111111;  /* secondary text; still very dark */
+      --accent: #ffd400;
+    }
+
+    /* page background: keep simple solid fallback */
+    body {
+      background-color: #fefefe;
+      color: var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Use the provided image as a text-fill for the main hero title only */
+    .hero h1 {
+      display: inline-block;
+      background-image: url("https://snworksceo.imgix.net/asp/1055578e-ba57-4a2b-8bc4-2b128bbfa0a7.sized-1000x1000.png?w=800&dpr=2&ar=16%3A9&fit=crop&crop=faces");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent; /* shows image through text in WebKit/Blink */
+      color: transparent; /* fallback for other engines */
+      line-height: 1.05;
+      position: relative; /* needed for the ::after outline */
+    }
+
+    /* optional: small dark outline to improve legibility on busy image */
+    .hero h1::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      color: rgba(0,0,0,0.35);
+      z-index: -1;
+      filter: blur(1px);
+    }
+
+    /* Intro overlay styles + animations (keeps rest of your CSS untouched) */
+    .intro {
+      position:fixed;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#000; /* solid black background per request */
+      z-index:9999;
+      transition:opacity 400ms ease, visibility 400ms;
+      will-change:opacity, transform;
+      overflow:hidden;
+    }
+    .intro-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+
+    .intro-inner {
+      text-align:center;
+      color:var(--text);
+      transform-origin:center;
+      pointer-events:none;
+      will-change:transform, opacity;
+      /* small 3D hint so transforms stay smooth on many devices */
+      transform: translateZ(0);
+    }
+
+    .logo-spot {
+      width:260px;
+      height:260px;
+      margin:0 auto 12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    /* removed the unknown image element; lightning is the sole visual */
+    .logo-spot-img { display:none; }
+
+    /* lightning SVG - centered and will zoom */
+    .lightning {
+      position:relative;
+      width:140px;
+      height:180px;
+      transform-origin:center;
+      opacity:0;
+      filter:drop-shadow(0 18px 36px rgba(0,0,0,0.65));
+      will-change:transform, opacity, filter;
+    }
+
+    /* darker "yellow" gradient so it reads as muted/darker */
+    .lightning stop:first-child { stop-color:#dcb208; }
+    .lightning stop:last-child  { stop-color:#9a6f00; }
+
+    .intro-tag {
+      font-family: 'Bebas Neue', system-ui, sans-serif;
+      font-size:36px;
+      letter-spacing:1px;
+      color:var(--text);
+      opacity:0;
+      transform:translateY(12px);
+      will-change:opacity, transform;
+    }
+
+    /* Play state: sequence by animation delays */
+    /* Zoom the whole intro-inner slightly for a cinematic feel */
+    .intro-play .intro-inner {
+      animation: container-zoom 1100ms cubic-bezier(.2,.9,.2,1) 60ms forwards;
+    }
+
+    /* lightning zoom/pop with smooth scale easing */
+    .intro-play .lightning {
+      animation:
+        lightning-zoom 880ms cubic-bezier(.12,.84,.26,1) 120ms forwards,
+        lightning-glow 1100ms ease 560ms forwards;
+    }
+
+    .intro-play .intro-tag {
+      animation: tag-fade 420ms ease 760ms forwards;
+    }
+
+    /* final hide (fades overlay after animations) */
+    .intro-play.intro-will-hide {
+      animation: intro-hide 420ms ease 1240ms forwards;
+    }
+
+    @keyframes container-zoom {
+      0%   { transform: scale(0.86); opacity:0.98; }
+      55%  { transform: scale(1.06); opacity:1; }
+      100% { transform: scale(1); opacity:1; }
+    }
+
+    @keyframes lightning-zoom {
+      0%   { transform: translateY(-10px) scale(0.28) rotate(-8deg); opacity:0; filter:drop-shadow(0 8px 18px rgba(0,0,0,0.6)); }
+      48%  { transform: translateY(0) scale(1.12) rotate(2deg); opacity:1; filter:drop-shadow(0 22px 44px rgba(250,200,60,0.16)); }
+      76%  { transform: translateY(0) scale(0.98) rotate(0); opacity:0.98; }
+      100% { transform: translateY(0) scale(1) rotate(0); opacity:0.96; }
+    }
+
+    @keyframes lightning-glow {
+      0% { filter:drop-shadow(0 18px 36px rgba(224,181,0,0.18)); }
+      100% { filter:drop-shadow(0 28px 64px rgba(224,181,0,0)); }
+    }
+
+    @keyframes tag-fade {
+      from { opacity:0; transform:translateY(12px); }
+      to { opacity:1; transform:none; }
+    }
+
+    @keyframes intro-hide {
+      from { opacity:1; visibility:visible; }
+      to { opacity:0; visibility:hidden; }
+    }
+
+    /* Respect reduced motion: no animations, just show content */
+    @media (prefers-reduced-motion: reduce) {
+      .intro, .intro * { animation: none !important; transition: none !important; }
+    }
+
+    /* Redesigned "Our Drinks" — simple, stylish, compact cards */
+    .drinks {
+      padding: 28px 0 64px;
+    }
+    .drinks .section-title {
+      text-align:center;
+      margin: 0 0 18px;
+      font-weight:700;
+      letter-spacing:0.6px;
+      color:var(--text);
+      font-size:18px;
+    }
+
+    .drinks-grid {
+      display:flex;
+      gap:16px;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:stretch;
+    }
+
+    .drink {
+      width: 300px;
+      max-width:100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,248,249,0.96));
+      border-radius:12px;
+      padding:16px;
+      box-shadow: 0 12px 30px rgba(8,8,8,0.06);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .drink:hover{ transform: translateY(-6px); box-shadow: 0 26px 60px rgba(10,10,10,0.08); }
+
+    .drink .icon {
+      width:86px;
+      height:86px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom:12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.8), rgba(245,245,245,0.9));
+      border:1px solid rgba(0,0,0,0.04);
+      box-shadow: inset 0 -6px 14px rgba(0,0,0,0.03);
+      flex-shrink:0;
+    }
+
+    .drink h4 { margin:0 0 6px; font-size:16px; letter-spacing:0.2px; color:var(--text); }
+    .drink p { margin:0 0 12px; color:var(--text); font-size:15px; line-height:1.5; }
+
+    .drink .meta { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-bottom:12px; }
+    .chip-min { background:transparent; border-radius:999px; padding:6px 10px; font-weight:700; color:var(--muted); font-size:13px; border:1px solid rgba(0,0,0,0.06); }
+
+    .drink .actions { display:flex; gap:8px; }
+    .drink .btn-min {
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+      color:#000;
+      background:var(--accent);
+      box-shadow: 0 8px 20px rgba(255,180,0,0.09);
+    }
+    .drink .btn-ghost {
+      padding:8px 12px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+      color:var(--muted);
+      background:transparent;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    /* tiny inline slider styling for "Cut" card (keeps minimal) */
+    .mini-slider { width:100%; overflow:hidden; border-radius:8px; }
+    .mini-slider .slides { display:flex; transition:transform .36s cubic-bezier(.2,.9,.2,1); }
+    .mini-slider .slide { min-width:100%; padding:6px 0; display:flex; gap:10px; align-items:center; justify-content:center }
+    .mini-dots { display:flex; gap:6px; justify-content:center; margin-top:8px; }
+    .mini-dot { width:8px; height:8px; border-radius:50%; background:rgba(0,0,0,0.08) }
+    .mini-dot.active { background:var(--accent) }
+
+    @media (max-width:980px) {
+      .drinks-grid { gap:12px; }
+      .drink { width: 100%; }
+    }
+  </style>
 </head>
 <body>
   <!-- intro / splash - fills screen, zooms logo, reveals content -->
   <div id="intro" class="intro" role="dialog" aria-hidden="false" aria-label="Intro animation" data-state="ready">
     <div class="intro-inner">
-      <!-- use exported logo here (assets/logo.png) - shown during intro only -->
       <div class="logo-spot" aria-hidden="true">
-        <img src="assets/logo.png" alt="PowerUp N Go logo" class="logo-spot-img" />
+        <!-- removed the unknown image next to the lightning as requested -->
+        <!-- retained only the lightning SVG -->
+        <svg class="lightning" viewBox="0 0 32 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#e0b500"/>
+              <stop offset="1" stop-color="#9a6f00"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#g)" d="M15.2 0L2 24.4h10.6L8 44 30 18.6H18.8L25 0z"/>
+        </svg>
       </div>
-      <div class="intro-tag">Power Up N Go</div>
+      <div class="intro-tag">Power Up N Go </div>
     </div>
   </div>
 
   <header class="site-header" aria-hidden="true">
     <div class="container header-inner">
       <a class="logo" href="index.html">
-        <span class="logo-text">PowerUp N Go</span>
+        <span class="logo-text">PowerUp N Go⚡</span>
       </a>
       <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
 
@@ -42,9 +304,9 @@
           </button>
           <div id="products-sub" class="submenu" hidden>
             <a href="#products">All Drinks</a>
-            <a href="#original">Cut</a>
-            <a href="#zero">Zero Sugar</a>
-            <a href="#extreme">Power-Up</a>
+            <a href="cut.html">Cut</a>
+            <a href="zero.html">Zero Sugar</a>
+            <a href="power.html">Power-Up</a>
           </div>
         </div>
 
@@ -53,8 +315,8 @@
             About <span class="chev" aria-hidden="true">▾</span>
           </button>
           <div id="about-sub" class="submenu" hidden>
-            <a href="#about">Our Story</a>
-            <a href="#careers">Jobs with Us</a>
+            <a href="jbl.html">Our Story</a>
+            <a href="army.html">Power Army</a>
           </div>
         </div>
 
@@ -63,9 +325,10 @@
             Contact <span class="chev" aria-hidden="true">▾</span>
           </button>
           <div id="contact-sub" class="submenu" hidden>
-            <a href="#contact">Get in touch</a>
-            <a href="#support">Our Mission</a>
-            <a href="#faq">Location</a>
+            <a href="touch.html">Get in touch</a>
+            <a href="mission.html">Our Mission</a>
+            <a href="loc.html">Location</a>
+            <a href="rev.html">Reviews</a>
           </div>
         </div>
       </nav>
@@ -81,50 +344,102 @@
       </div>
     </section>
 
-    <section id="products" class="container products">
-      <h2>Our Drinks</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Cut</h3>
-          <svg class="product-illustration" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Cut can illustration" xmlns="http://www.w3.org/2000/svg">
-            <rect x="28" y="12" width="64" height="96" rx="12" fill="#0a0a0a"/>
-            <rect x="36" y="28" width="48" height="20" rx="6" fill="#ffd400" />
-            <rect x="36" y="54" width="48" height="8" rx="4" fill="#ffffff" opacity="0.08" />
-          </svg>
-          <p>Same bold taste, without the jitters of our other signature drinks. Containing around 60 mg of caffeine, similar to that of a normal coffee.</p>
-          <a class="btn" href="#">Buy</a>
+    <!-- replace old products block with redesigned "Our Drinks" -->
+    <section id="products" class="container products drinks" aria-label="Our drinks">
+      <div class="section-title">Our Drinks</div>
+
+      <div class="drinks-grid">
+        <!-- Cut (with tiny inline slider for variants) -->
+        <article class="drink" aria-label="Cut variants">
+          <div class="icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="14" width="60" height="92" rx="10" fill="#0a0a0a"/><rect x="40" y="34" width="40" height="14" rx="6" fill="#ffd400"/></svg>
+          </div>
+
+          <h4>Cut</h4>
+          <p>Balanced, clean energy with a light citrus note — smooth and measured.</p>
+
+          <div class="mini-slider" data-slider>
+            <div class="slides" role="list">
+              <div class="slide" role="listitem">
+                <div style="font-size:14px;color:var(--muted)"><strong>Original</strong> — the baseline Cut profile.</div>
+              </div>
+              <div class="slide" role="listitem">
+                <div style="font-size:14px;color:var(--muted)"><strong>Citrus</strong> — brighter, zesty top notes.</div>
+              </div>
+              <div class="slide" role="listitem">
+                <div style="font-size:14px;color:var(--muted)"><strong>Berry</strong> — softer, sweeter finish.</div>
+              </div>
+            </div>
+            <div class="mini-dots" aria-hidden="true">
+              <div class="mini-dot active" data-i="0"></div>
+              <div class="mini-dot" data-i="1"></div>
+              <div class="mini-dot" data-i="2"></div>
+            </div>
+          </div>
+
+          <div class="meta" aria-hidden="true">
+            <div class="chip-min">~60 mg</div>
+            <div class="chip-min">475 ml</div>
+          </div>
+
+          <div class="actions" role="group" aria-label="Cut actions">
+            <a class="btn-min" href="cut.html">Buy</a>
+            <a class="btn-ghost" href="#">Details</a>
+          </div>
         </article>
-        <article class="card">
-          <h3>Zero Sugar</h3>
-          <svg class="product-illustration" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Zero Sugar can illustration" xmlns="http://www.w3.org/2000/svg">
-            <rect x="28" y="12" width="64" height="96" rx="12" fill="#0a0a0a"/>
-            <rect x="36" y="28" width="48" height="20" rx="6" fill="#ffffff" />
-            <rect x="36" y="54" width="48" height="8" rx="4" fill="#ffd400" opacity="0.95" />
-          </svg>
-          <p>High intensity energy without the bloating and sluggish feeling of a sugary drink</p>
-          <a class="btn" href="#">Buy</a>
+
+        <!-- Original (simple product card) -->
+        <article class="drink" aria-label="Original">
+          <div class="icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="14" width="60" height="92" rx="10" fill="#0a0a0a"/><rect x="40" y="34" width="40" height="14" rx="6" fill="#9ad3ff"/></svg>
+          </div>
+
+          <h4>Zero Sugar</h4>
+          <p>Classic recipe — bold, familiar, and balanced for everyday focus.</p>
+
+          <div class="meta" aria-hidden="true">
+            <div class="chip-min">~90 mg</div>
+            <div class="chip-min">475 ml</div>
+          </div>
+
+          <div class="actions">
+            <a class="btn-min" href="zero.html">Buy</a>
+            <a class="btn-ghost" href="#">Details</a>
+          </div>
         </article>
-        <article class="card">
-          <h3>Power-Up</h3>
-          <svg class="product-illustration" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Power-Up can illustration" xmlns="http://www.w3.org/2000/svg">
-            <rect x="28" y="12" width="64" height="96" rx="12" fill="#ffd400"/>
-            <rect x="36" y="28" width="48" height="20" rx="6" fill="#0a0a0a" />
-            <rect x="36" y="54" width="48" height="8" rx="4" fill="#ffffff" opacity="0.12" />
-          </svg>
-          <p>This is a drink for those who've lost the kick energy drinks used to give, with up to mg of caffeine per can.</p>
-          <a class="btn" href="#">Buy</a>
+
+        <!-- Power-Up (simple product card) -->
+        <article class="drink" aria-label="Power-Up">
+          <div class="icon" aria-hidden="true" style="background:linear-gradient(180deg,#fff6d6,#fff0b0);">
+            <svg width="48" height="48" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="30" y="14" width="60" height="92" rx="10" fill="#ffd400"/><rect x="40" y="34" width="40" height="14" rx="6" fill="#0a0a0a"/></svg>
+          </div>
+
+          <h4>Power‑Up</h4>
+          <p>Maximum kick for long days — strong, sustained, clean finish.</p>
+
+          <div class="meta" aria-hidden="true">
+            <div class="chip-min">~210 mg</div>
+            <div class="chip-min">475 ml</div>
+          </div>
+
+          <div class="actions">
+            <a class="btn-min" href="power.html">Buy</a>
+            <a class="btn-ghost" href="power.html">Details</a>
+          </div>
         </article>
       </div>
     </section>
 
     <section id="about" class="container about">
       <h2>About</h2>
-      <p>Committed to high-quality ingredients and sustainable practices. Built for those who move fast.</p>
+      <p>Power Up N Go is here to keep you energized without the crash.<br>
+Our site is where you can check out our drinks, see what flavors we've got, and learn what makes each one worth trying. We believe energy drinks should actually taste good, not leave you feeling weird, and work with your day—not against it.<br>
+Whether you're pulling an all-nighter, grinding through work, or just need a boost, we've got you covered. This is where you can find your new go-to, see what we're all about, and hear the story of how two friends turned their caffeine obsession into something real..</p>
     </section>
 
     <section id="contact" class="container contact">
       <h2>Contact</h2>
-      <p>Email: hello@powerupngo.example</p>
+      <p>Email: pelumiakalla@gmail.com</p>
     </section>
   </main>
 
@@ -142,39 +457,65 @@
     // intro animation + existing submenu behavior
     (function () {
       const intro = document.getElementById('intro');
-      const body = document.body;
       const header = document.querySelector('.site-header');
       const main = document.querySelector('main');
       const footer = document.querySelector('.site-footer');
 
       // Prefers-reduced-motion: skip animation
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function revealContent() {
-        intro?.setAttribute('aria-hidden', 'true');
-        intro?.classList.add('intro-hidden');
+        // hide overlay and reveal real site
+        if (!intro) return;
+        intro.setAttribute('aria-hidden', 'true');
+        intro.classList.add('intro-hidden');
         header?.setAttribute('aria-hidden', 'false');
         main?.setAttribute('aria-hidden', 'false');
         footer?.setAttribute('aria-hidden', 'false');
-        // remove overlay from DOM after hidden to free up
-        setTimeout(() => intro?.remove(), 400);
+        // remove overlay from DOM after it's hidden to free resources
+        setTimeout(() => { intro?.remove(); }, 600);
       }
 
+      // if reduced motion or element missing -> reveal immediately
       if (!intro || prefersReduced) {
         revealContent();
       } else {
-        // start animations shortly after load for smoother paint
-        window.addEventListener('load', () => {
-          // ensure focusable items do not get focused while intro plays
-          document.querySelectorAll('a,button').forEach(el => el.setAttribute('tabindex', '-1'));
+        // prepare: prevent focus while intro plays
+        const focusables = Array.from(document.querySelectorAll('a,button'));
+        function disableFocus() { focusables.forEach(el => el.setAttribute('tabindex', '-1')); }
+        function restoreFocus() { focusables.forEach(el => el.removeAttribute('tabindex')); }
 
+        // Start after load so images/fonts have time to paint
+        window.addEventListener('load', () => {
+          disableFocus();
+          // add play class to trigger CSS animations
           intro.classList.add('intro-play');
-          // total duration must match CSS animation length (approx 1600ms)
-          const totalMs = 1600;
+
+          // mark that we will hide after animations (CSS handles timing)
+          // this triggers the intro-hide animation (so animationend can be observed)
+          // add the will-hide class slightly after play so animations sequence correctly
+          requestAnimationFrame(() => {
+            setTimeout(() => intro.classList.add('intro-will-hide'), 1160);
+          });
+
+          // listen for the end of the hide animation to reveal content and restore focus
+          const onAnimEnd = (e) => {
+            // only act when our overlay hide animation completes
+            if (e.animationName === 'intro-hide') {
+              intro.removeEventListener('animationend', onAnimEnd);
+              restoreFocus();
+              revealContent();
+            }
+          };
+          intro.addEventListener('animationend', onAnimEnd);
+
+          // safety fallback in case animationend doesn't fire
           setTimeout(() => {
-            // restore tabbable and reveal
-            document.querySelectorAll('a,button').forEach(el => el.removeAttribute('tabindex'));
-            revealContent();
-          }, totalMs);
+            if (document.contains(intro)) {
+              restoreFocus();
+              revealContent();
+            }
+          }, 2000);
         });
       }
 
@@ -228,7 +569,7 @@
       });
 
       document.addEventListener('keydown', (e) => {
-        if e.key === 'Escape') {
+        if (e.key === 'Escape') {
           closeAllSubmenus();
           if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
           nav.classList.remove('open');
@@ -239,6 +580,40 @@
         const next = e.relatedTarget;
         if (!nav.contains(next)) closeAllSubmenus();
       });
+    })();
+
+    // minimal slider init (one slider only)
+    (function () {
+      const slider = document.querySelector('[data-slider]');
+      if (!slider) return;
+      const slides = slider.querySelector('.slides');
+      const dots = Array.from(slider.querySelectorAll('.flavor-dot'));
+      const prev = slider.querySelector('.prev');
+      const next = slider.querySelector('.next');
+      const count = slides.children.length;
+      let index = 0;
+
+      function update() {
+        slides.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      }
+
+      prev?.addEventListener('click', () => { index = (index - 1 + count) % count; update(); });
+      next?.addEventListener('click', () => { index = (index + 1) % count; update(); });
+      dots.forEach(d => d.addEventListener('click', (e) => { index = Number(e.currentTarget.dataset.i); update(); }));
+
+      // optional: simple swipe
+      let startX = null;
+      slides.addEventListener('pointerdown', e => startX = e.clientX);
+      slides.addEventListener('pointerup', e => {
+        if (startX === null) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 40) index = dx < 0 ? Math.min(index + 1, count - 1) : Math.max(index - 1, 0);
+        startX = null;
+        update();
+      });
+
+      update();
     })();
   </script>
 </body>

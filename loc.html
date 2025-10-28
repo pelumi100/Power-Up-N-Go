@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Our Locations — Power Up N Go⚡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --accent:#ffd400;
+      --muted:#6b6b6b;
+      --text:#0b0b0b;
+      --card:#ffffff;
+      --glass:rgba(0,0,0,0.04);
+    }
+
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:960px;margin:36px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .logo{font-family:'Bebas Neue';font-size:22px;color:var(--accent);text-decoration:none}
+    .back{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)}
+
+    h1{font-family:'Bebas Neue';font-size:40px;margin:6px 0 12px}
+    p.lead{color:var(--muted);margin-bottom:18px;line-height:1.6}
+
+    .location-list{display:grid;gap:18px}
+    .location-card{background:var(--card);border-radius:14px;padding:22px;box-shadow:0 14px 36px rgba(10,10,10,0.04)}
+    .city{font-weight:700;font-size:18px;margin-bottom:6px}
+    .address{color:var(--muted);font-size:14px}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="index.html">Power Up N Go⚡</a>
+      <a class="back" href="index.html">← Back to Home</a>
+    </header>
+
+    <main role="main" aria-label="Our Locations">
+      <h1>Our Locations</h1>
+      <p class="lead">Check out where you can find Power Up N Go across Canada!</p>
+
+      <div class="location-list">
+        <div class="location-card">
+          <div class="city">Toronto, ON</div>
+          <div class="address">123 Energy Ave, Toronto, ON M5H 2N2</div>
+        </div>
+
+        <div class="location-card">
+          <div class="city">Vancouver, BC</div>
+          <div class="address">456 Boost Blvd, Vancouver, BC V6B 1A1</div>
+        </div>
+
+        <div class="location-card">
+          <div class="city">Montreal, QC</div>
+          <div class="address">789 Recharge St, Montreal, QC H3B 4T5</div>
+        </div>
+
+        <div class="location-card">
+          <div class="city">Calgary, AB</div>
+          <div class="address">321 Power Rd, Calgary, AB T2P 3H6</div>
+        </div>
+
+        <div class="location-card">
+          <div class="city">Halifax, NS</div>
+          <div class="address">654 Surge Lane, Halifax, NS B3H 2Y9</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>© 2025 Power Up N Go</footer>
+  </div>
+</body>
+</html>

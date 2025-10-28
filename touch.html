@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Kaden & Lumi — Power Up N Go⚡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --accent:#ffd400;
+      --muted:#6b6b6b;
+      --text:#0b0b0b;
+      --card:#ffffff;
+      --glass:rgba(0,0,0,0.04);
+    }
+
+    html,body{height:100%;margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:960px;margin:36px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+    .logo{font-family:'Bebas Neue';font-size:22px;color:var(--accent);text-decoration:none}
+    .back{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;border:1px solid rgba(0,0,0,0.06)}
+
+    h1{font-family:'Bebas Neue';font-size:40px;margin:6px 0 8px}
+    p.lead{color:var(--muted);margin-bottom:18px}
+
+    .profiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media (max-width:760px){ .profiles{grid-template-columns:1fr} }
+
+    .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 14px 36px rgba(10,10,10,0.04)}
+    .name{font-size:20px;font-weight:700;margin-bottom:6px}
+    .role{color:var(--muted);font-weight:600;margin-bottom:12px}
+
+    .contacts{display:flex;flex-direction:column;gap:8px}
+    .contact-row{display:flex;align-items:center;gap:10px}
+    .label{width:90px;color:var(--muted);font-weight:700;font-size:14px}
+    .value a{color:var(--text);text-decoration:none;font-weight:600}
+    .value a:hover{text-decoration:underline}
+
+    .socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .social{padding:8px 10px;border-radius:10px;background:var(--glass);font-weight:700;font-size:13px;text-decoration:none;color:var(--text);border:1px solid rgba(0,0,0,0.04)}
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="index.html">Power Up N Go⚡</a>
+      <a class="back" href="index.html">← Back to Home</a>
+    </header>
+
+    <main role="main" aria-label="Contact Kaden and Lumi">
+      <h1>Contact — Kaden &amp; Lumi</h1>
+      <p class="lead">Want to reach the founders? Here are some quick ways to get in touch or follow along. (These are fictional demo handles.)</p>
+
+      <div class="profiles">
+        <!-- Kaden -->
+        <section class="card" aria-labelledby="kadenName">
+          <div id="kadenName" class="name">Kaden</div>
+          <div class="role">Co‑Founder &amp; Flavor Lead</div>
+
+          <div class="contacts" aria-hidden="false">
+            <div class="contact-row">
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:kaden.powerup@gmail.com">kaden.powerup@gmail.com</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Snapchat</div>
+              <div class="value"><a href="https://snapchat.com/add/kaden_pu" target="_blank" rel="noopener">kaden_pu</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Instagram</div>
+              <div class="value"><a href="https://instagram.com/kaden.powerup" target="_blank" rel="noopener">@kaden.powerup</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Facebook</div>
+              <div class="value"><a href="https://facebook.com/kaden.powerup" target="_blank" rel="noopener">Kaden PowerUp</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Twitter/X</div>
+              <div class="value"><a href="https://twitter.com/kaden_powerup" target="_blank" rel="noopener">@kaden_powerup</a></div>
+            </div>
+          </div>
+
+          <div class="socials" aria-hidden="false" style="margin-top:14px">
+            <a class="social" href="mailto:kaden.powerup@gmail.com">Email Kaden</a>
+            <a class="social" href="https://instagram.com/kaden.powerup" target="_blank" rel="noopener">Instagram</a>
+            <a class="social" href="https://snapchat.com/add/kaden_pu" target="_blank" rel="noopener">Snapchat</a>
+          </div>
+        </section>
+
+        <!-- Lumi -->
+        <section class="card" aria-labelledby="lumiName">
+          <div id="lumiName" class="name">Lumi</div>
+          <div class="role">Co‑Founder &amp; Brand Director</div>
+
+          <div class="contacts" aria-hidden="false">
+            <div class="contact-row">
+              <div class="label">Email</div>
+              <div class="value"><a href="mailto:lumi.powerup@gmail.com">lumi.powerup@gmail.com</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Snapchat</div>
+              <div class="value"><a href="https://snapchat.com/add/lumi_pu" target="_blank" rel="noopener">lumi_pu</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Instagram</div>
+              <div class="value"><a href="https://instagram.com/lumi.powerup" target="_blank" rel="noopener">@lumi.powerup</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Facebook</div>
+              <div class="value"><a href="https://facebook.com/lumi.powerup" target="_blank" rel="noopener">Lumi PowerUp</a></div>
+            </div>
+
+            <div class="contact-row">
+              <div class="label">Twitter/X</div>
+              <div class="value"><a href="https://twitter.com/lumi_powerup" target="_blank" rel="noopener">@lumi_powerup</a></div>
+            </div>
+          </div>
+
+          <div class="socials" aria-hidden="false" style="margin-top:14px">
+            <a class="social" href="mailto:lumi.powerup@gmail.com">Email Lumi</a>
+            <a class="social" href="https://instagram.com/lumi.powerup" target="_blank" rel="noopener">Instagram</a>
+            <a class="social" href="https://snapchat.com/add/lumi_pu" target="_blank" rel="noopener">Snapchat</a>
+          </div>
+        </section>
+      </div>
+
+      <section style="margin-top:24px" aria-label="General inquiries">
+        <div class="card">
+          <div class="name">General Enquiries</div>
+          <p class="lead">For media, retail partnerships, or general questions, email us at <a href="mailto:hello.powerup.team@gmail.com">hello.powerup.team@gmail.com</a>.</p>
+          <p class="lead">Follow our official accounts: <a href="https://instagram.com/powerupn_go" target="_blank" rel="noopener">@powerupn_go</a> — updates, drops, and behind-the-scenes taste tests.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2025 Power Up N Go — demo contacts (fictional)</footer>
+  </div>
+</body>
+</html>
